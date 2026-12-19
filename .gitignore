@@ -1,0 +1,21 @@
+# Build artifacts
+build/
+dist/
+*.o
+*.obj
+*.exe
+*.out
+*.pdb
+*.ilk
+
+# Local presentation & generated runtime reports (not pushed to GitHub)
+docs/
+report/
+
+# IDE / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

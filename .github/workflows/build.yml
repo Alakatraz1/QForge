@@ -1,0 +1,59 @@
+name: QForge Cross-Platform CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [ g++, clang++ ]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile & test (strict warnings)
+        run: |
+          mkdir -p build
+          ${{ matrix.cxx }} -O3 -std=c++20 -Wall -Wextra -Werror -pthread -Iinclude \
+            src/kronecker_engine.cpp src/stride_engine.cpp src/algorithms.cpp src/visualizer.cpp \
+            tests/test_suite.cpp -o build/qforge_tests
+          ./build/qforge_tests
+      - name: Build CLI executable
+        run: |
+          ${{ matrix.cxx }} -O3 -std=c++20 -pthread -Iinclude \
+            src/main.cpp src/kronecker_engine.cpp src/stride_engine.cpp src/algorithms.cpp src/visualizer.cpp \
+            -o build/qforge-linux-x64
+          ./build/qforge-linux-x64 --all --max-qubits 18 --no-report
+      - name: Upload Linux binary artifact
+        if: matrix.cxx == 'g++'
+        uses: actions/upload-artifact@v4
+        with:
+          name: qforge-linux-x64
+          path: build/qforge-linux-x64
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure and build with CMake (MSVC)
+        run: |
+          cmake -B build -DQFORGE_WITH_CUDA=OFF
+          cmake --build build --config Release
+      - name: Run automated test suite
+        run: build\Release\qforge_tests.exe
+      - name: Build static zero-DLL Windows executable (MinGW)
+        shell: bash
+        run: |
+          mkdir -p dist
+          g++ -O3 -std=c++20 -pthread -static -Iinclude \
+            src/main.cpp src/kronecker_engine.cpp src/stride_engine.cpp src/algorithms.cpp src/visualizer.cpp \
+            -o dist/qforge-win-x64.exe
+          ./dist/qforge-win-x64.exe --verify
+      - name: Upload Windows static binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: qforge-win-x64
+          path: dist/qforge-win-x64.exe

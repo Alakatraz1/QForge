@@ -14,11 +14,15 @@ set(QFORGE_CORE_SRCS
     src/stride_engine.cpp
     src/algorithms.cpp
     src/visualizer.cpp
+    src/live_server.cpp
 )
 
 add_library(qforge_core STATIC ${QFORGE_CORE_SRCS})
 target_include_directories(qforge_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(qforge_core PUBLIC Threads::Threads)
+if(WIN32)
+    target_link_libraries(qforge_core PUBLIC ws2_32)
+endif()
 
 if(QFORGE_WITH_CUDA)
     include(CheckLanguage)

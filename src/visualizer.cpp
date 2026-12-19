@@ -1081,6 +1081,48 @@ std::string export_full_report(
     border: 1px solid var(--border); border-radius: 6px; padding: 10px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px;
   }
+  /* Live Engine Lab */
+  .live-nav-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--subtle); margin-left: 6px; vertical-align: middle; }
+  .live-nav-dot.on { background: var(--green); box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+  .live-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+    margin-bottom: 14px; font-size: 12.5px;
+  }
+  .live-banner.online { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.06); }
+  .live-badge { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .live-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--subtle); }
+  .live-banner.online .live-badge { color: var(--green); }
+  .live-banner.online .live-badge .dot { background: var(--green); }
+  .lab-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .lab-panel { display: none; }
+  .lab-panel.active { display: block; }
+  .lab-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .lab-field { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--muted); }
+  .lab-field label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); font-weight: 700; }
+  .lab-field input, .lab-field select, .lab-textarea {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 5px;
+    padding: 6px 8px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .lab-textarea { width: 100%; min-height: 150px; resize: vertical; line-height: 1.45; }
+  .lab-run-btn {
+    background: var(--green); color: #052e16; border: 1px solid var(--green); border-radius: 6px;
+    padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .lab-run-btn:hover { filter: brightness(1.08); }
+  .lab-run-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .lab-out {
+    margin-top: 14px; padding: 14px; border-radius: 8px; background: var(--bg);
+    border: 1px solid var(--border); font-size: 12px;
+  }
+  .lab-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .lab-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
+  .lab-kpi .lk { font-size: 10px; text-transform: uppercase; color: var(--subtle); font-weight: 600; }
+  .lab-kpi .lv { font-size: 14px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .lab-err { color: var(--rose); font-weight: 600; }
+  .lab-algo-card { background: var(--elev); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .lab-algo-card h4 { font-size: 13px; color: var(--text); margin-bottom: 10px; }
+
   @media (max-width: 980px) {
     .wb-telemetry, .wb-sub-grid { grid-template-columns: 1fr; }
     .wb-amp-row { grid-template-columns: 56px 1fr 44px 26px; }
@@ -1099,6 +1141,48 @@ std::string export_full_report(
 
   footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border); font-size: 12px; color: var(--subtle);
            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* Live Engine Lab */
+  .live-nav-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--subtle); margin-left: 6px; vertical-align: middle; }
+  .live-nav-dot.on { background: var(--green); box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+  .live-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+    margin-bottom: 14px; font-size: 12.5px;
+  }
+  .live-banner.online { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.06); }
+  .live-badge { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .live-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--subtle); }
+  .live-banner.online .live-badge { color: var(--green); }
+  .live-banner.online .live-badge .dot { background: var(--green); }
+  .lab-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .lab-panel { display: none; }
+  .lab-panel.active { display: block; }
+  .lab-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .lab-field { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--muted); }
+  .lab-field label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); font-weight: 700; }
+  .lab-field input, .lab-field select, .lab-textarea {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 5px;
+    padding: 6px 8px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  .lab-textarea { width: 100%; min-height: 150px; resize: vertical; line-height: 1.45; }
+  .lab-run-btn {
+    background: var(--green); color: #052e16; border: 1px solid var(--green); border-radius: 6px;
+    padding: 7px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .lab-run-btn:hover { filter: brightness(1.08); }
+  .lab-run-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .lab-out {
+    margin-top: 14px; padding: 14px; border-radius: 8px; background: var(--bg);
+    border: 1px solid var(--border); font-size: 12px;
+  }
+  .lab-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .lab-kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; }
+  .lab-kpi .lk { font-size: 10px; text-transform: uppercase; color: var(--subtle); font-weight: 600; }
+  .lab-kpi .lv { font-size: 14px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .lab-err { color: var(--rose); font-weight: 600; }
+  .lab-algo-card { background: var(--elev); border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .lab-algo-card h4 { font-size: 13px; color: var(--text); margin-bottom: 10px; }
 
   @media (max-width: 980px) {
     body { flex-direction: column; }
@@ -1121,6 +1205,7 @@ std::string export_full_report(
     <nav class="nav" id="sidebar-nav">
       <a href="#overview" class="active">Overview</a>
       <a href="#workbench">Quantum Workbench</a>
+      <a href="#live-lab">Live Engine Lab<span class="live-nav-dot" id="live-nav-dot"></span></a>
       <a href="#benchmarks">Scaling Benchmarks</a>
       <a href="#verification">Verification Matrix</a>
       <a href="#algorithms">Algorithms &amp; Circuits</a>
@@ -1298,6 +1383,7 @@ std::string export_full_report(
               <button class="btn" id="wb-copy-qasm" onclick="wbCopyQasm()">Copy</button>
               <button class="btn" onclick="wbDownloadQasm()">Download .qasm</button>
               <button class="btn" onclick="wbOpenImport()">Load QASM</button>
+              <button class="btn active" onclick="wbSendToLive()">Run on Live C++/CUDA &rarr;</button>
             </span>
           </h4>
           <pre class="code" id="wb-qasm-out" style="max-height:110px;padding:8px 10px;font-size:11px;"></pre>
@@ -1320,6 +1406,176 @@ std::string export_full_report(
       </div>
     </div>
   </div>
+
+  <section id="live-lab">
+    <div class="section-head">
+      <div>
+        <h2>Live Engine Lab &mdash; Custom Real-Time Testing</h2>
+        <p>Execute your own circuits, algorithms, noise sweeps, benchmarks, and fidelity proofs directly on the compiled C++20 &amp; NVIDIA CUDA binary.</p>
+      </div>
+      <div class="toolbar">
+        <button class="btn" onclick="liveCheckStatus()">Reconnect</button>
+        <button class="btn" id="live-stop-btn" style="display:none;color:var(--rose);" onclick="liveShutdown()">Stop Server</button>
+      </div>
+    </div>
+
+    <div class="live-banner" id="live-banner">
+      <div class="live-badge"><span class="dot"></span><span id="live-status-text">Checking local C++20/CUDA engine...</span></div>
+      <div class="num" style="font-size:11.5px;color:var(--muted);" id="live-hw-text">Static report mode &mdash; run ./run.sh (Linux) or run.bat (Windows) to connect live.</div>
+    </div>
+
+    <div class="card">
+      <div class="lab-tabs">
+        <button class="btn active" onclick="labTab('qasm', this)">Custom QASM Runner</button>
+        <button class="btn" onclick="labTab('algo', this)">Custom Algorithm Lab</button>
+        <button class="btn" onclick="labTab('bench', this)">Live Custom Benchmark</button>
+        <button class="btn" onclick="labTab('verify', this)">On-Demand Verification</button>
+      </div>
+
+      <!-- Tab A: Custom OpenQASM 2.0 Runner -->
+      <div id="lab-qasm" class="lab-panel active">
+        <div class="lab-form-grid">
+          <div class="lab-field">
+            <label>Primary Backend</label>
+            <select id="lab-backend">
+              <option value="stride_mt">StrideEngine MT (CPU)</option>
+              <option value="stride_1t">StrideEngine 1T (CPU)</option>
+              <option value="kronecker">KroneckerEngine (Dense &le; 11Q)</option>
+              <option value="cuda" id="lab-opt-cuda">CudaEngine (NVIDIA GPU)</option>
+            </select>
+          </div>
+          <div class="lab-field">
+            <label>Cross-Verify Against</label>
+            <select id="lab-verify-backend">
+              <option value="">None (fastest)</option>
+              <option value="kronecker" selected>KroneckerEngine (Dense &le; 11Q)</option>
+              <option value="stride_1t">StrideEngine 1T (CPU)</option>
+              <option value="cuda" id="lab-opt-vcuda">CudaEngine (NVIDIA GPU)</option>
+            </select>
+          </div>
+          <div class="lab-field">
+            <label>Shots</label>
+            <input type="number" id="lab-shots" value="2048" min="1" max="200000">
+          </div>
+          <div class="lab-field">
+            <label>Pauli Observable (Optional)</label>
+            <input type="text" id="lab-pauli" value="ZZZZ" placeholder="e.g. ZZZZ">
+          </div>
+          <div class="lab-field">
+            <label>Seed</label>
+            <input type="number" id="lab-seed" value="42" min="0">
+          </div>
+        </div>
+        <div class="lab-form-grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));">
+          <div class="lab-field">
+            <label>1Q Depolarizing Noise (p)</label>
+            <input type="number" id="lab-n-depol" value="0" min="0" max="0.5" step="0.01">
+          </div>
+          <div class="lab-field">
+            <label>Bit-Flip Noise (p)</label>
+            <input type="number" id="lab-n-bf" value="0" min="0" max="0.5" step="0.01">
+          </div>
+          <div class="lab-field">
+            <label>Phase-Flip Noise (p)</label>
+            <input type="number" id="lab-n-pf" value="0" min="0" max="0.5" step="0.01">
+          </div>
+        </div>
+        <textarea class="lab-textarea" id="lab-qasm-in">OPENQASM 2.0;
+include "qelib1.inc";
+qreg q[4];
+creg c[4];
+h q[0];
+cx q[0],q[1];
+cx q[1],q[2];
+cx q[2],q[3];</textarea>
+        <div class="toolbar" style="margin-top:10px;">
+          <button class="lab-run-btn" data-live-btn onclick="liveRunQasm()">Execute on Live C++/CUDA Engine</button>
+          <button class="btn" onclick="livePullWorkbench()">Import From Workbench</button>
+          <button class="btn" onclick="liveLoadExample('bell')">Load Bell</button>
+          <button class="btn" onclick="liveLoadExample('qft4')">Load QFT-4</button>
+          <button class="btn" onclick="liveLoadExample('grover4')">Load Grover-4</button>
+        </div>
+        <div id="lab-qasm-out" class="lab-out" style="display:none;"></div>
+      </div>
+
+      <!-- Tab B: Custom Algorithm Lab -->
+      <div id="lab-algo" class="lab-panel">
+        <div class="grid-2" style="gap:14px;">
+          <div class="lab-algo-card">
+            <h4>Grover's Unstructured Search (Live)</h4>
+            <div class="lab-form-grid">
+              <div class="lab-field"><label>Qubits (2&ndash;16)</label><input type="number" id="la-g-n" value="10" min="2" max="16"></div>
+              <div class="lab-field"><label>Target Bitstring</label><input type="text" id="la-g-tgt" value="1011010110"></div>
+              <div class="lab-field"><label>Backend</label>
+                <select id="la-g-be"><option value="stride_mt">Stride MT (CPU)</option><option value="cuda">CUDA GPU</option><option value="stride_1t">Stride 1T</option></select>
+              </div>
+            </div>
+            <button class="lab-run-btn" data-live-btn onclick="liveRunGrover()">Run Custom Grover</button>
+            <div id="la-g-out" class="lab-out" style="display:none;"></div>
+          </div>
+
+          <div class="lab-algo-card">
+            <h4>Bernstein&ndash;Vazirani Secret Recovery (1 Query)</h4>
+            <div class="lab-form-grid">
+              <div class="lab-field"><label>Secret Binary (2&ndash;16 bits)</label><input type="text" id="la-bv-sec" value="1100101011"></div>
+              <div class="lab-field"><label>Backend</label>
+                <select id="la-bv-be"><option value="stride_mt">Stride MT (CPU)</option><option value="cuda">CUDA GPU</option><option value="stride_1t">Stride 1T</option></select>
+              </div>
+            </div>
+            <button class="lab-run-btn" data-live-btn onclick="liveRunBV()">Run Custom BV</button>
+            <div id="la-bv-out" class="lab-out" style="display:none;"></div>
+          </div>
+        </div>
+
+        <div class="lab-algo-card" style="margin-top:14px;">
+          <h4>17-Qubit Shor [[9,1,3]] Quantum Error Correction (Inject Any Single-Qubit Error!)</h4>
+          <div class="lab-form-grid">
+            <div class="lab-field"><label>Error Qubit</label>
+              <select id="la-sh-q">
+                <option value="-1">None (Identity)</option>
+                <option value="0">q0 (Block 0)</option><option value="1">q1 (Block 0)</option><option value="2">q2 (Block 0)</option>
+                <option value="3">q3 (Block 1)</option><option value="4" selected>q4 (Block 1)</option><option value="5">q5 (Block 1)</option>
+                <option value="6">q6 (Block 2)</option><option value="7">q7 (Block 2)</option><option value="8">q8 (Block 2)</option>
+              </select>
+            </div>
+            <div class="lab-field"><label>Error Pauli</label>
+              <select id="la-sh-p"><option value="X">X (Bit-Flip)</option><option value="Z">Z (Phase-Flip)</option><option value="Y" selected>Y (Bit + Phase)</option><option value="I">I (No Error)</option></select>
+            </div>
+            <div class="lab-field"><label>Logical Ry (rad)</label><input type="number" id="la-sh-ry" value="1.13" step="0.05"></div>
+            <div class="lab-field"><label>Logical Rz (rad)</label><input type="number" id="la-sh-rz" value="0.67" step="0.05"></div>
+            <div class="lab-field"><label>Backend</label>
+              <select id="la-sh-be"><option value="stride_mt">Stride MT (CPU)</option><option value="cuda">CUDA GPU</option></select>
+            </div>
+          </div>
+          <button class="lab-run-btn" data-live-btn onclick="liveRunShor()">Inject Error &amp; Recover Live (17Q)</button>
+          <div id="la-sh-out" class="lab-out" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- Tab C: Live Custom Benchmark -->
+      <div id="lab-bench" class="lab-panel">
+        <div class="lab-form-grid">
+          <div class="lab-field"><label>Qubits (2&ndash;24)</label><input type="number" id="lb-n" value="16" min="2" max="24"></div>
+          <div class="lab-field"><label>Layers (1&ndash;50)</label><input type="number" id="lb-l" value="20" min="1" max="50"></div>
+          <div class="lab-field"><label>Random Seed</label><input type="number" id="lb-s" value="4242" min="0"></div>
+          <div class="lab-field" style="justify-content:flex-end;">
+            <label style="display:flex;align-items:center;gap:6px;text-transform:none;font-size:12px;color:var(--text-2);cursor:pointer;">
+              <input type="checkbox" id="lb-kron" checked> Include Kronecker (n &le; 11)
+            </label>
+          </div>
+        </div>
+        <button class="lab-run-btn" data-live-btn onclick="liveRunBench()">Run Head-to-Head Live Benchmark</button>
+        <div id="lb-out" class="lab-out" style="display:none;"></div>
+      </div>
+
+      <!-- Tab D: On-Demand Verification -->
+      <div id="lab-verify" class="lab-panel">
+        <p class="footnote" style="margin:0 0 12px;">Re-executes the compiled C++20/CUDA verification matrix (Bell, GHZ, QFT-4, Grover-4, Random-5Q, QFT&dagger; round-trip, Matrix-Free Pauli, OpenQASM 2.0 round-trip, and 100 dynamic Teleportation trials) right now.</p>
+        <button class="lab-run-btn" data-live-btn onclick="liveRunVerify()">Re-Run Full Verification Suite Live</button>
+        <div id="lv-out" class="lab-out" style="display:none;"></div>
+      </div>
+    </div>
+  </section>
 
   <section id="benchmarks">
     <div class="section-head">
@@ -2433,10 +2689,271 @@ toggleTheme = function() {
   if (wbState.lastPsi) wbRenderBlochCards(wbState.lastPsi);
 };
 
+// ============================================================================
+// Live C++20 / CUDA Engine Lab Client (Zero external libraries)
+// ============================================================================
+let liveOnline = false;
+let liveHasCuda = false;
+
+function labTab(id, btn) {
+  document.querySelectorAll("#live-lab .lab-panel").forEach(p => p.classList.remove("active"));
+  document.getElementById("lab-" + id).classList.add("active");
+  btn.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function setLiveControlsEnabled(on) {
+  document.querySelectorAll("[data-live-btn]").forEach(b => { b.disabled = !on; });
+}
+
+function escHtml(s) {
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+async function liveCheckStatus() {
+  const banner = document.getElementById("live-banner");
+  const stxt = document.getElementById("live-status-text");
+  const hwtxt = document.getElementById("live-hw-text");
+  const dot = document.getElementById("live-nav-dot");
+  const stopBtn = document.getElementById("live-stop-btn");
+  try {
+    const res = await fetch("/api/status", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const d = await res.json();
+    liveOnline = true;
+    liveHasCuda = !!d.cuda_available;
+    banner.classList.add("online");
+    dot.classList.add("on");
+    stopBtn.style.display = "inline-block";
+    stxt.textContent = "LIVE C++20 / CUDA ENGINE CONNECTED";
+    hwtxt.textContent = d.os + " | " + d.cpu_threads + " CPU threads | "
+      + (d.cuda_available ? (d.gpu_name + " (" + d.gpu_vram_mb + " MiB, " + d.gpu_sm_count + " SMs)") : "CPU fallback");
+    setLiveControlsEnabled(true);
+    if (!liveHasCuda) {
+      document.querySelectorAll('option[value="cuda"]').forEach(o => { o.disabled = true; o.textContent = "CUDA GPU (unavailable)"; });
+    }
+  } catch (e) {
+    liveOnline = false;
+    banner.classList.remove("online");
+    dot.classList.remove("on");
+    stopBtn.style.display = "none";
+    stxt.textContent = "OFFLINE STATIC MODE";
+    hwtxt.textContent = "Run ./run.sh (Linux) or run.bat (Windows) to enable live C++/CUDA testing.";
+    setLiveControlsEnabled(false);
+  }
+}
+
+async function livePost(path, payload) {
+  const res = await fetch(path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const d = await res.json();
+  if (!d.ok) throw new Error(d.error || "Engine error");
+  return d;
+}
+
+function livePullWorkbench() {
+  document.getElementById("lab-qasm-in").value = wbBuildQasm();
+  document.getElementById("lab-pauli").value = "Z".repeat(wbState.n);
+}
+
+function wbSendToLive() {
+  livePullWorkbench();
+  document.getElementById("live-lab").scrollIntoView({ behavior: "smooth" });
+  const firstTab = document.querySelector("#live-lab .lab-tabs .btn");
+  if (firstTab) labTab("qasm", firstTab);
+  if (liveOnline) liveRunQasm();
+}
+
+function liveLoadExample(name) {
+  if (QASM_FILES[name]) {
+    document.getElementById("lab-qasm-in").value = QASM_FILES[name];
+    const m = QASM_FILES[name].match(/qreg\s+\w+\[(\d+)\]/i);
+    if (m) document.getElementById("lab-pauli").value = "Z".repeat(parseInt(m[1], 10));
+  }
+}
+
+function fmtBytesLive(b) {
+  if (b < 1024) return b + " B";
+  if (b < 1048576) return (b / 1024).toFixed(1) + " KB";
+  return (b / 1048576).toFixed(2) + " MB";
+}
+
+function renderMiniBars(items, totalLabel) {
+  if (!items || !items.length) return "";
+  let mx = 0;
+  for (const [, v] of items) mx = Math.max(mx, v);
+  mx = Math.max(mx, 1e-9);
+  let html = `<div style="font-size:10.5px;color:var(--subtle);margin:10px 0 6px;font-weight:700;text-transform:uppercase;">${escHtml(totalLabel)}</div>`;
+  for (const [k, v] of items) {
+    const pct = (v / mx * 100).toFixed(1);
+    const valTxt = Number.isInteger(v) ? String(v) : (v * 100).toFixed(2) + "%";
+    html += `<div style="display:grid;grid-template-columns:110px 1fr 64px;gap:8px;align-items:center;font-size:11px;margin-bottom:3px;" class="num">`
+         + `<span>|${escHtml(k)}&gt;</span>`
+         + `<div style="height:9px;background:var(--elev);border-radius:2px;overflow:hidden;"><div style="height:100%;width:${pct}%;background:var(--accent);"></div></div>`
+         + `<span style="text-align:right;">${valTxt}</span></div>`;
+  }
+  return html;
+}
+
+async function liveRunQasm() {
+  const out = document.getElementById("lab-qasm-out");
+  out.style.display = "block";
+  out.innerHTML = "Executing on C++20/CUDA engine...";
+  try {
+    const d = await livePost("/api/run-qasm", {
+      qasm: document.getElementById("lab-qasm-in").value,
+      backend: document.getElementById("lab-backend").value,
+      verify_backend: document.getElementById("lab-verify-backend").value,
+      shots: parseInt(document.getElementById("lab-shots").value, 10) || 1024,
+      seed: parseInt(document.getElementById("lab-seed").value, 10) || 42,
+      pauli: document.getElementById("lab-pauli").value.trim(),
+      p_depol_1q: parseFloat(document.getElementById("lab-n-depol").value) || 0,
+      p_bit_flip: parseFloat(document.getElementById("lab-n-bf").value) || 0,
+      p_phase_flip: parseFloat(document.getElementById("lab-n-pf").value) || 0
+    });
+    const fidHtml = d.cross_fidelity != null
+      ? `<div class="lab-kpi"><div class="lk">Cross Fidelity</div><div class="lv" style="color:${d.cross_fidelity > 1 - 1e-10 ? 'var(--green)' : 'var(--rose)'};">${d.cross_fidelity.toFixed(12)}</div></div>` : "";
+    const pHtml = d.pauli_value != null
+      ? `<div class="lab-kpi"><div class="lk">&lt;${escHtml(d.pauli)}&gt;</div><div class="lv">${d.pauli_value >= 0 ? "+" : ""}${d.pauli_value.toFixed(6)}</div></div>` : "";
+    out.innerHTML =
+      `<div class="lab-kpis">`
+      + `<div class="lab-kpi"><div class="lk">Engine</div><div class="lv" style="font-size:11.5px;">${escHtml(d.backend_used)}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Runtime</div><div class="lv" style="color:var(--green);">${fmtTime(d.elapsed_ms)}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Peak RAM</div><div class="lv">${fmtBytesLive(d.peak_bytes)}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Circuit</div><div class="lv">${d.num_qubits}Q / ${d.gate_count}G / d=${d.depth}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">q0 Entropy S</div><div class="lv">${d.entropy_q0.toFixed(4)} bit</div></div>`
+      + fidHtml + pHtml + `</div>`
+      + (d.svg_circuit ? `<div class="svg-scroll" style="margin:8px 0;">${d.svg_circuit}</div>` : "")
+      + `<div class="grid-2">${renderMiniBars(d.top_probs, "Exact Probabilities (Top 12)")}${renderMiniBars(d.counts, "Sampled Shots (" + d.shots + (d.noise_applied ? ", noisy" : "") + ")")}</div>`;
+  } catch (err) {
+    out.innerHTML = `<span class="lab-err">Error: ${escHtml(err.message)}</span>`;
+  }
+}
+
+async function liveRunGrover() {
+  const out = document.getElementById("la-g-out");
+  out.style.display = "block"; out.innerHTML = "Running Grover live...";
+  try {
+    const d = await livePost("/api/custom-algo", {
+      algo: "grover",
+      n_qubits: parseInt(document.getElementById("la-g-n").value, 10) || 8,
+      target: document.getElementById("la-g-tgt").value.trim(),
+      backend: document.getElementById("la-g-be").value
+    });
+    out.innerHTML = `<div class="lab-kpis">`
+      + `<div class="lab-kpi"><div class="lk">Target |${escHtml(d.target)}&gt;</div><div class="lv" style="color:var(--green);">${(d.target_prob*100).toFixed(4)}%</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Iterations</div><div class="lv">${d.iterations}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Runtime</div><div class="lv">${fmtTime(d.elapsed_ms)}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Peak RAM</div><div class="lv">${fmtBytesLive(d.peak_bytes)}</div></div></div>`
+      + renderMiniBars(d.top_probs, "Top Basis States (" + escHtml(d.backend_used) + ")");
+  } catch (err) { out.innerHTML = `<span class="lab-err">Error: ${escHtml(err.message)}</span>`; }
+}
+
+async function liveRunBV() {
+  const out = document.getElementById("la-bv-out");
+  out.style.display = "block"; out.innerHTML = "Running Bernstein-Vazirani live...";
+  try {
+    const d = await livePost("/api/custom-algo", {
+      algo: "bv",
+      secret: document.getElementById("la-bv-sec").value.trim(),
+      backend: document.getElementById("la-bv-be").value
+    });
+    out.innerHTML = `<div class="lab-kpis">`
+      + `<div class="lab-kpi"><div class="lk">Secret</div><div class="lv">${escHtml(d.secret)}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Recovered (1 Query)</div><div class="lv" style="color:${d.exact_match?'var(--green)':'var(--rose)'};">${escHtml(d.recovered)}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Probability</div><div class="lv">${(d.success_prob*100).toFixed(4)}%</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Runtime</div><div class="lv">${fmtTime(d.elapsed_ms)}</div></div></div>`;
+  } catch (err) { out.innerHTML = `<span class="lab-err">Error: ${escHtml(err.message)}</span>`; }
+}
+
+async function liveRunShor() {
+  const out = document.getElementById("la-sh-out");
+  out.style.display = "block"; out.innerHTML = "Running 17-qubit Shor [[9,1,3]] QEC live...";
+  try {
+    const d = await livePost("/api/custom-algo", {
+      algo: "shor",
+      error_qubit: parseInt(document.getElementById("la-sh-q").value, 10),
+      error_pauli: document.getElementById("la-sh-p").value,
+      ry: parseFloat(document.getElementById("la-sh-ry").value) || 1.13,
+      rz: parseFloat(document.getElementById("la-sh-rz").value) || 0.67,
+      backend: document.getElementById("la-sh-be").value
+    });
+    const eqLbl = d.error_qubit < 0 ? "None" : ("q" + d.error_qubit + " " + d.error_pauli);
+    out.innerHTML = `<div class="lab-kpis">`
+      + `<div class="lab-kpi"><div class="lk">Injected Error</div><div class="lv">${escHtml(eqLbl)}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Recovery Fidelity</div><div class="lv" style="color:${d.recovered?'var(--green)':'var(--rose)'};">${d.fidelity.toFixed(12)}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">Backend</div><div class="lv" style="font-size:11.5px;">${escHtml(d.backend_used)}</div></div>`
+      + `<div class="lab-kpi"><div class="lk">17Q Runtime</div><div class="lv">${fmtTime(d.elapsed_ms)}</div></div></div>`
+      + `<div class="footnote num" style="margin:0;">Input Bloch: (${d.input_bloch.map(x=>x.toFixed(4)).join(", ")}) &rarr; Recovered Bloch: (${d.output_bloch.map(x=>x.toFixed(4)).join(", ")})</div>`;
+  } catch (err) { out.innerHTML = `<span class="lab-err">Error: ${escHtml(err.message)}</span>`; }
+}
+
+async function liveRunBench() {
+  const out = document.getElementById("lb-out");
+  out.style.display = "block"; out.innerHTML = "Running live head-to-head benchmark...";
+  try {
+    const d = await livePost("/api/custom-bench", {
+      n_qubits: parseInt(document.getElementById("lb-n").value, 10) || 16,
+      layers: parseInt(document.getElementById("lb-l").value, 10) || 20,
+      seed: parseInt(document.getElementById("lb-s").value, 10) || 4242,
+      include_kron: document.getElementById("lb-kron").checked,
+      include_cuda: true
+    });
+    const rows = [];
+    if (d.kronecker_ok) rows.push(["KroneckerEngine (Dense O(2²ⁿ))", fmtTime(d.kronecker_ms), fmtBytesLive(d.kronecker_bytes), "baseline"]);
+    rows.push(["StrideEngine 1T (CPU)", fmtTime(d.stride_1t_ms), fmtBytesLive(d.stride_1t_bytes), "1.00x"]);
+    rows.push(["StrideEngine MT (CPU)", fmtTime(d.stride_mt_ms), fmtBytesLive(d.stride_mt_bytes), (d.stride_1t_ms / Math.max(1e-6, d.stride_mt_ms)).toFixed(2) + "x vs 1T"]);
+    if (d.cuda_ok) rows.push(["CudaEngine (NVIDIA GPU)", fmtTime(d.cuda_ms), fmtBytesLive(d.cuda_bytes), (d.stride_1t_ms / Math.max(1e-6, d.cuda_ms)).toFixed(2) + "x vs 1T"]);
+    let html = `<div style="margin-bottom:8px;" class="num"><strong>n = ${d.n_qubits} qubits</strong> &bull; ${d.layers} layers &bull; ${d.gate_count} gates &bull; seed ${d.seed}</div>`
+      + `<div class="table-wrap"><table><thead><tr><th>Backend</th><th>Runtime</th><th>Peak Memory</th><th>Relative Speedup</th></tr></thead><tbody>`;
+    for (const r of rows) {
+      html += `<tr><td>${escHtml(r[0])}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num" style="color:var(--green);">${r[3]}</td></tr>`;
+    }
+    html += `</tbody></table></div>`;
+    if (d.fidelity_stride_vs_kron != null || d.fidelity_cuda_vs_stride != null) {
+      html += `<div class="footnote num">`
+        + (d.fidelity_stride_vs_kron != null ? `Fidelity (Stride vs Kron): <strong>${d.fidelity_stride_vs_kron.toFixed(12)}</strong> &nbsp; ` : "")
+        + (d.fidelity_cuda_vs_stride != null ? `Fidelity (CUDA vs Stride): <strong>${d.fidelity_cuda_vs_stride.toFixed(12)}</strong>` : "")
+        + `</div>`;
+    }
+    out.innerHTML = html;
+  } catch (err) { out.innerHTML = `<span class="lab-err">Error: ${escHtml(err.message)}</span>`; }
+}
+
+async function liveRunVerify() {
+  const out = document.getElementById("lv-out");
+  out.style.display = "block"; out.innerHTML = "Running full C++20/CUDA verification suite live...";
+  try {
+    const d = await livePost("/api/verify", {});
+    let html = `<div style="margin-bottom:8px;" class="num"><strong style="color:${d.passed===d.total?'var(--green)':'var(--rose)'};">${d.passed} / ${d.total} PASSED</strong> &bull; Completed in ${fmtTime(d.elapsed_ms)} &bull; ${new Date().toLocaleTimeString()}</div>`
+      + `<div class="table-wrap"><table><thead><tr><th>Test</th><th>Q</th><th>Comparison</th><th>Value</th><th>Status</th></tr></thead><tbody>`;
+    for (const r of d.results) {
+      html += `<tr><td>${escHtml(r.name)}</td><td class="num">${r.n_qubits}</td><td>${escHtml(r.comparison)}</td><td class="num">${r.metric.toFixed(12)}</td><td class="${r.passed?'pill-ok':'pill-fail'}">${r.passed?'PASS':'FAIL'}</td></tr>`;
+    }
+    html += `</tbody></table></div>`;
+    out.innerHTML = html;
+  } catch (err) { out.innerHTML = `<span class="lab-err">Error: ${escHtml(err.message)}</span>`; }
+}
+
+async function liveShutdown() {
+  try { await livePost("/api/shutdown", {}); } catch (_) {}
+  liveOnline = false;
+  document.getElementById("live-banner").classList.remove("online");
+  document.getElementById("live-nav-dot").classList.remove("on");
+  document.getElementById("live-stop-btn").style.display = "none";
+  document.getElementById("live-status-text").textContent = "SERVER STOPPED";
+  document.getElementById("live-hw-text").textContent = "Static report remains usable offline.";
+  setLiveControlsEnabled(false);
+}
+
 showQasm("grover4");
 attachChartTooltip("svg-runtime", false);
 attachChartTooltip("svg-memory", true);
 wbLoadPreset("ghz3");
+liveCheckStatus();
 </script>
 </body>
 </html>

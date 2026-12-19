@@ -34,7 +34,21 @@ Both scripts automatically:
 1. Detect an **NVIDIA GPU + CUDA toolkit** (`nvidia-smi` + `nvcc`, with automatic `clang++` native CUDA fallback on GCC 13/14 + CUDA 12.2 toolchains).
 2. Fall back cleanly to a **pure C++20 multi-threaded CPU build** (`MSVC`, `MinGW g++`, or `Clang++`) if no GPU is available.
 3. Fall back to a **portable prebuilt binary** (`bin/qforge-linux-x64` or `bin/qforge-win-x64.exe`) if no compiler is installed.
-4. Run the full verification suite, **7 quantum algorithms**, **multi-run averaged 20-layer scaling benchmarks**, and open **`report/index.html`** containing both the benchmark dashboard and the **Interactive Quantum Workbench**.
+4. Run the full verification suite, **7 quantum algorithms**, **multi-run averaged 20-layer scaling benchmarks**, and launch a **localhost Live Engine Lab server** (`http://127.0.0.1:8765/`) so you can run custom circuits, noise sweeps, algorithms, and benchmarks directly on the real compiled C++20/CUDA binary.
+
+---
+
+## Live Engine Lab (Custom Real-Time Testing on C++20 / CUDA)
+
+When launched via `./run.sh` or `run.bat`, QForge starts a **zero-dependency localhost-only (`127.0.0.1`) HTTP/JSON server** (POSIX sockets on Linux/macOS, Winsock2 on Windows) right inside the binary and opens the dashboard with a green **`LIVE`** indicator:
+
+- **Custom OpenQASM 2.0 Runner**: Pick any backend (`Stride MT`, `Stride 1T`, `Kronecker ≤ 11Q`, `CUDA GPU`), cross-verify against a second backend (`F = 1.000000000000`), set shots/seed/Pauli observable, toggle **depolarizing / bit-flip / phase-flip noise**, and inspect the live C++-rendered SVG circuit and results.
+- **Custom Algorithm Lab**: Run **Grover** (custom `2–16Q` target), **Bernstein–Vazirani** (custom `2–16`-bit secret), and **17-Qubit Shor `[[9,1,3]]` QEC** (inject any single-qubit `X/Y/Z` error on `q0..q8`) live on CPU or GPU.
+- **Live Custom Benchmark**: Run any `n` (`2–24`), `layers` (`1–50`), and `seed` head-to-head across backends with live speedups and exact cross-fidelity.
+- **On-Demand Verification**: Re-run the full cross-backend verification suite live with one click.
+- **One-Click Bridge from Quantum Workbench**: Click **`Run on Live C++/CUDA →`** to execute any circuit you compose visually on the real compiled binary.
+
+*(Offline `file://` mode still works cleanly — run `./run.sh --serve-only` anytime to reconnect immediately without re-running benchmarks.)*
 
 ---
 
@@ -116,6 +130,11 @@ Strict **Qiskit little-endian convention** is enforced everywhere: qubit `q` sit
   --qasm <file>     Parse and simulate any OpenQASM 2.0 circuit file
   --report-dir DIR  Output directory for HTML/SVG/QASM report (default: report)
   --no-report       Skip writing HTML/SVG report files
+  --serve           Start localhost live C++/CUDA testing server after report
+  --serve-only      Start live testing server immediately for existing report
+  --no-serve        Disable automatic live server launch
+  --port N          Preferred localhost port for live server (default: 8765)
+  --open-browser    Open default browser to live server URL automatically
   --help            Show usage
 ```
 
@@ -143,6 +162,7 @@ QForge/
 │   ├── stride_engine.cpp         # Backend 2: O(2^n) bitwise stride + ThreadPool + noise
 │   ├── cuda_backend.cu           # Backend 3: Optional pure CUDA C++ double2 kernels
 │   ├── algorithms.cpp            # 7 algorithms, verification & scaling benchmarks
+│   ├── live_server.cpp           # Zero-dependency POSIX/Winsock2 live testing server
 │   └── visualizer.cpp            # Zero-dependency SVG, Workbench GUI & HTML5 exporter
 └── tests/
     ├── test_suite.cpp            # Standalone 50-check unit & fidelity test suite

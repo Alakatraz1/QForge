@@ -15,7 +15,7 @@ for %%A in (%*) do (
     if /I "%%~A"=="--cpu-only" set "CPU_ONLY=1"
 )
 
-set "SRCS=src\main.cpp src\kronecker_engine.cpp src\stride_engine.cpp src\algorithms.cpp src\visualizer.cpp"
+set "SRCS=src\main.cpp src\kronecker_engine.cpp src\stride_engine.cpp src\algorithms.cpp src\visualizer.cpp src\live_server.cpp"
 set "BIN=build\qforge.exe"
 set "BUILT=0"
 
@@ -46,7 +46,7 @@ if "%CPU_ONLY%"=="0" (
                     set "GPU_CC=!GPU_CC: =!"
                     nvcc -O3 -std=c++17 -arch=sm_!GPU_CC! -DQFORGE_ENABLE_CUDA -Iinclude -c src\cuda_backend.cu -o build\cuda_backend.obj
                     if not errorlevel 1 (
-                        cl /nologo /O2 /std:c++20 /EHsc /DQFORGE_ENABLE_CUDA /Iinclude %SRCS% build\cuda_backend.obj /Fe:"%BIN%" /link cudart.lib
+                        cl /nologo /O2 /std:c++20 /EHsc /DQFORGE_ENABLE_CUDA /Iinclude %SRCS% build\cuda_backend.obj /Fe:"%BIN%" /link cudart.lib ws2_32.lib
                         if not errorlevel 1 set "BUILT=1"
                     )
                 )
@@ -65,7 +65,7 @@ if "%BUILT%"=="0" (
     where cl >nul 2>nul
     if not errorlevel 1 (
         echo [QForge] Building pure C++20 multi-threaded CPU engine with MSVC...
-        cl /nologo /O2 /std:c++20 /EHsc /Iinclude %SRCS% /Fe:"%BIN%"
+        cl /nologo /O2 /std:c++20 /EHsc /Iinclude %SRCS% /Fe:"%BIN%" /link ws2_32.lib
         if not errorlevel 1 set "BUILT=1"
     )
 )
@@ -75,7 +75,7 @@ if "%BUILT%"=="0" (
     where g++ >nul 2>nul
     if not errorlevel 1 (
         echo [QForge] Building pure C++20 multi-threaded CPU engine with MinGW g++...
-        g++ -O3 -std=c++20 -pthread -static -Iinclude %SRCS% -o "%BIN%"
+        g++ -O3 -std=c++20 -pthread -static -Iinclude %SRCS% -lws2_32 -o "%BIN%"
         if not errorlevel 1 set "BUILT=1"
     )
 )
@@ -85,7 +85,7 @@ if "%BUILT%"=="0" (
     where clang++ >nul 2>nul
     if not errorlevel 1 (
         echo [QForge] Building pure C++20 multi-threaded CPU engine with Clang++...
-        clang++ -O3 -std=c++20 -pthread -Iinclude %SRCS% -o "%BIN%"
+        clang++ -O3 -std=c++20 -pthread -Iinclude %SRCS% -lws2_32 -o "%BIN%"
         if not errorlevel 1 set "BUILT=1"
     )
 )
@@ -106,14 +106,26 @@ if "%BUILT%"=="0" (
     goto :finish
 )
 
+set "SKIP_SERVE=0"
+for %%A in (%*) do (
+    if /I "%%~A"=="--no-serve" set "SKIP_SERVE=1"
+    if /I "%%~A"=="--no-report" set "SKIP_SERVE=1"
+    if /I "%%~A"=="--verify" set "SKIP_SERVE=1"
+    if /I "%%~A"=="--demo" set "SKIP_SERVE=1"
+    if /I "%%~A"=="--bench" set "SKIP_SERVE=1"
+    if /I "%%~A"=="--qasm" set "SKIP_SERVE=1"
+    if /I "%%~A"=="--help" set "SKIP_SERVE=1"
+    if /I "%%~A"=="-h" set "SKIP_SERVE=1"
+    if /I "%%~A"=="--serve" set "SKIP_SERVE=1"
+    if /I "%%~A"=="--serve-only" set "SKIP_SERVE=1"
+)
+
 echo [QForge] Launching %BIN%...
 echo.
-"%BIN%" %*
-
-if exist "report\index.html" (
-    echo.
-    echo [QForge] Opening interactive report in default browser...
-    start "" "report\index.html"
+if "%SKIP_SERVE%"=="0" (
+    "%BIN%" %* --serve --open-browser
+) else (
+    "%BIN%" %*
 )
 
 :finish

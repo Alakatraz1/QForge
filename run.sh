@@ -33,6 +33,7 @@ SRCS=(
     "src/stride_engine.cpp"
     "src/algorithms.cpp"
     "src/visualizer.cpp"
+    "src/live_server.cpp"
 )
 
 BIN="build/qforge"
@@ -139,13 +140,21 @@ fi
 
 echo "[QForge] Build complete [$BUILT_WITH]. Launching..."
 echo ""
-"$BIN" "$@"
 
-# Open HTML5 report automatically only in interactive desktop environments
-if [[ -f "report/index.html" && -t 1 ]]; then
-    if [[ "$(uname -s)" == "Darwin" ]] && command -v open >/dev/null 2>&1; then
-        open "report/index.html" >/dev/null 2>&1 || true
-    elif [[ -n "${DISPLAY:-}" || -n "${WAYLAND_DISPLAY:-}" ]] && command -v xdg-open >/dev/null 2>&1; then
-        xdg-open "report/index.html" >/dev/null 2>&1 || true
+# Auto-enable Live C++/CUDA Testing Server for interactive full runs
+AUTO_SERVE=()
+if [[ -t 1 ]]; then
+    SKIP_SERVE=0
+    for arg in "$@"; do
+        case "$arg" in
+            --no-serve|--no-report|--verify|--demo|--bench|--qasm|--help|-h|--serve|--serve-only)
+                SKIP_SERVE=1
+                ;;
+        esac
+    done
+    if [[ "$SKIP_SERVE" -eq 0 ]]; then
+        AUTO_SERVE=("--serve" "--open-browser")
     fi
 fi
+
+"$BIN" "$@" "${AUTO_SERVE[@]}"

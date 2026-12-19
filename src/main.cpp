@@ -1,6 +1,7 @@
 #include "qforge/algorithms.hpp"
 #include "qforge/cuda_engine.hpp"
 #include "qforge/engine.hpp"
+#include "qforge/live_server.hpp"
 #include "qforge/stride_engine.hpp"
 #include "qforge/types.hpp"
 #include "qforge/visualizer.hpp"
@@ -118,6 +119,11 @@ void print_usage() {
               << "  --qasm <file>     Parse and simulate any OpenQASM 2.0 circuit file\n"
               << "  --report-dir DIR  Output directory for HTML/SVG/QASM report (default: report)\n"
               << "  --no-report       Skip writing HTML/SVG report files\n"
+              << "  --serve           Start localhost live C++/CUDA testing server after report\n"
+              << "  --serve-only      Start live testing server immediately for existing report\n"
+              << "  --no-serve        Disable automatic live server launch\n"
+              << "  --port N          Preferred localhost port for live server (default: 8765)\n"
+              << "  --open-browser    Open default browser to live server URL automatically\n"
               << "  --help            Show this help message\n";
 }
 
@@ -189,6 +195,11 @@ int main(int argc, char** argv) {
     bool explicit_mode = false;
     bool cpu_only = false;
     bool write_report = true;
+    bool do_serve = false;
+    bool serve_only = false;
+    bool no_serve = false;
+    bool open_browser = false;
+    int server_port = 8765;
     int shots = 2048;
     int max_qubits = 24;
     std::string qasm_path;
@@ -212,6 +223,18 @@ int main(int argc, char** argv) {
             cpu_only = true;
         } else if (arg == "--no-report") {
             write_report = false;
+        } else if (arg == "--serve") {
+            do_serve = true;
+        } else if (arg == "--serve-only") {
+            serve_only = true;
+            do_serve = true;
+            explicit_mode = true;
+        } else if (arg == "--no-serve") {
+            no_serve = true;
+        } else if (arg == "--open-browser") {
+            open_browser = true;
+        } else if (arg == "--port" && i + 1 < argc) {
+            server_port = std::max(1024, std::min(65535, std::stoi(argv[++i])));
         } else if (arg == "--shots" && i + 1 < argc) {
             shots = std::max(1, std::stoi(argv[++i]));
         } else if (arg == "--max-qubits" && i + 1 < argc) {
@@ -242,6 +265,15 @@ int main(int argc, char** argv) {
 
     if (!qasm_path.empty()) {
         return run_qasm_file(qasm_path, shots, use_cuda);
+    }
+
+    if (serve_only) {
+        qforge::LiveServerConfig scfg;
+        scfg.report_dir = report_dir;
+        scfg.start_port = server_port;
+        scfg.use_cuda = use_cuda;
+        scfg.open_browser = open_browser;
+        return qforge::run_live_server(hw, scfg);
     }
 
     std::vector<qforge::VerificationResult> verification;
@@ -276,9 +308,19 @@ int main(int argc, char** argv) {
 
     std::cout << "  ==========================================================================\n";
     if (exit_code == 0) {
-        std::cout << "  \033[32mALL CHECKS PASSED\033[0m — QForge completed cleanly.\n\n";
+        std::cout << "  \033[32mALL CHECKS PASSED\033[0m — QForge completed cleanly.\n";
     } else {
-        std::cout << "  \033[31mSOME CHECKS FAILED\033[0m — review verification output above.\n\n";
+        std::cout << "  \033[31mSOME CHECKS FAILED\033[0m — review verification output above.\n";
     }
+
+    if (do_serve && !no_serve && write_report && do_verify && do_demo && do_bench) {
+        qforge::LiveServerConfig scfg;
+        scfg.report_dir = report_dir;
+        scfg.start_port = server_port;
+        scfg.use_cuda = use_cuda;
+        scfg.open_browser = open_browser;
+        return qforge::run_live_server(hw, scfg);
+    }
+    std::cout << "\n";
     return exit_code;
 }

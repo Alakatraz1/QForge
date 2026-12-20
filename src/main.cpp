@@ -86,7 +86,7 @@ void print_banner() {
               << "                       |___/      \n"
               << "\033[0m"
               << "  Pure C++20 + Optional NVIDIA CUDA Statevector Quantum Simulator\n"
-              << "  Zero External Libraries | IBM Quantum Internship Handbook Project 18+\n"
+              << "  Zero External Libraries | 1M1B Quantum Internship Handbook Project 18+\n"
               << "  ==========================================================================\n";
 }
 

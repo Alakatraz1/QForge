@@ -7,7 +7,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 
-> **IBM Quantum Computing Virtual Internship — Handbook Project 18 (Extended)**
+> **1M1B Quantum Computing Virtual Internship — Handbook Project 18 (Extended)**
 > Rebuild the linear-algebra engine behind quantum simulators from first principles — zero external libraries (`Eigen`, `Boost`, `Qiskit`, `OpenMP`, `Python` not required), **one-command run on Windows & Linux**, automatic **NVIDIA CUDA GPU** acceleration with seamless **multi-threaded CPU fallback**, and an **offline Interactive Quantum Workbench GUI**.
 
 ![QForge Interactive Quantum Workbench](assets/workbench_preview.png)
@@ -95,7 +95,7 @@ Strict **Qiskit little-endian convention** is enforced everywhere: qubit `q` sit
 | **22** | — | 5.85 s | 3.21 s *(1.8×)* | **508.19 ms** *(11.5× vs 1T)* | 64.0 MB | — |
 | **24** | — | 25.32 s | 14.07 s *(1.8×)* | **2.12 s** *(12.0× vs 1T)* | 256.0 MB | — |
 
-*\*Reference: IBM Quantum Internship Handbook, Project 18 (pp. 85–86) Python/NumPy TensorEngine. At 16 qubits, QForge CUDA is **8.0× faster** with **4.2× less RAM** than Python/NumPy, and at 24 qubits (16.7M complex amplitudes) it is **12.0× faster** than single-threaded C++ and **6.6× faster** than 12-threaded C++.*
+*\*Reference: 1M1B Quantum Internship Handbook, Project 18 (pp. 85–86) Python/NumPy TensorEngine. At 16 qubits, QForge CUDA is **8.0× faster** with **4.2× less RAM** than Python/NumPy, and at 24 qubits (16.7M complex amplitudes) it is **12.0× faster** than single-threaded C++ and **6.6× faster** than 12-threaded C++.*
 
 *†Dense `KroneckerEngine` n=12 is capped in default `./run.sh` so startup finishes quickly (unbuffered baseline measured 107.1 s / 512.1 MB).*
 
@@ -172,5 +172,5 @@ QForge/
 ---
 
 ## Acknowledgments & License
-- Inspired by **IBM Quantum Computing Virtual Internship Handbook — Project 18** (*Build a Statevector Quantum Circuit Simulator from Scratch*) and extended with multi-threaded C++20 bitwise kernels, NVIDIA CUDA acceleration, dynamic feed-forward circuits, noise trajectories, 17-qubit Shor QEC, OpenQASM 2.0 I/O, and an offline Interactive Quantum Workbench GUI.
+- Inspired by **1M1B Quantum Computing Virtual Internship Handbook — Project 18** (*Build a Statevector Quantum Circuit Simulator from Scratch*) and extended with multi-threaded C++20 bitwise kernels, NVIDIA CUDA acceleration, dynamic feed-forward circuits, noise trajectories, 17-qubit Shor QEC, OpenQASM 2.0 I/O, and an offline Interactive Quantum Workbench GUI.
 - Released under the [MIT License](LICENSE).

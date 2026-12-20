@@ -367,7 +367,7 @@ public:
         return oss.str();
     }
 
-    // --- OpenQASM 2.0 Export (Interoperates with IBM Quantum / Qiskit) ---
+    // --- OpenQASM 2.0 Export (Interoperates with Qiskit / OpenQASM 2.0) ---
     std::string to_qasm2() const {
         std::ostringstream oss;
         oss << std::setprecision(10);

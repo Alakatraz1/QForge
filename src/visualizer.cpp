@@ -567,7 +567,7 @@ std::string render_scaling_runtime_svg(const std::vector<BenchmarkRow>& rows) {
         if (r.stride_mt_ok) psm.emplace_back(r.n_qubits, r.stride_mt_ms);
         if (r.cuda_ok) pg.emplace_back(r.n_qubits, r.cuda_ms);
     }
-    // IBM Handbook Project 18 (pp. 85-86) Python/NumPy reference points
+    // 1M1B Handbook Project 18 (pp. 85-86) Python/NumPy reference points
     std::vector<std::pair<int, double>> p_ref_py = {{10, 4.5}, {12, 8.2}, {16, 65.0}};
     std::vector<std::pair<int, double>> p_ref_kron_py = {{10, 180.0}, {12, 3400.0}};
 
@@ -1190,7 +1190,7 @@ std::string export_full_report(
 <main>
   <section id="overview">
     <h1 class="page-title">Statevector Quantum Circuit Simulator Report</h1>
-    <p class="page-sub">Zero-dependency Pure C++20 + Optional NVIDIA CUDA &bull; Strict Qiskit Little-Endian Convention &bull; IBM Quantum Internship Handbook Project 18+</p>
+    <p class="page-sub">Zero-dependency Pure C++20 + Optional NVIDIA CUDA &bull; Strict Qiskit Little-Endian Convention &bull; 1M1B Quantum Internship Handbook Project 18+</p>
 
     <div class="metrics">
       <div class="metric">
@@ -1615,7 +1615,7 @@ cx q[2],q[3];</textarea>
     h << R"HTML(</tbody>
         </table>
       </div>
-      <p class="footnote">Reference baseline: IBM Quantum Internship Handbook, Project 18 (pp. 85&ndash;86) Python/NumPy timings &mdash; Kronecker: 180 ms (10Q), 3.40 s (12Q), OOM &gt; 68 GB (16Q); Tensor: 4.5 ms (10Q), 8.2 ms (12Q), 65.0 ms / 4.2 MB (16Q). QForge CUDA vs. Stride fidelity is checked directly up to 16Q.</p>
+      <p class="footnote">Reference baseline: 1M1B Quantum Internship Handbook, Project 18 (pp. 85&ndash;86) Python/NumPy timings &mdash; Kronecker: 180 ms (10Q), 3.40 s (12Q), OOM &gt; 68 GB (16Q); Tensor: 4.5 ms (10Q), 8.2 ms (12Q), 65.0 ms / 4.2 MB (16Q). QForge CUDA vs. Stride fidelity is checked directly up to 16Q.</p>
     </div>
   </section>
 
@@ -1820,7 +1820,7 @@ cx q[2],q[3];</textarea>
     <div class="section-head">
       <div>
         <h2>OpenQASM 2.0 Exports</h2>
-        <p>Saved under <span class="num">report/qasm/</span>. Includes exact zero-ancilla CCCZ decomposition for IBM Quantum &amp; Qiskit.</p>
+        <p>Saved under <span class="num">report/qasm/</span>. Includes exact zero-ancilla CCCZ decomposition for Qiskit &amp; standard OpenQASM 2.0 simulators.</p>
       </div>
       <div class="toolbar">
         <button class="btn" id="copy-qasm-btn" onclick="copyQasm()">Copy QASM</button>
